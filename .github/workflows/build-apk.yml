@@ -33,10 +33,7 @@ jobs:
           python -m pip install buildozer cython==0.29.36
 
       - name: Build APK
-        env:
-          P4A_RELEASE: "0"
-        run: |
-          yes | buildozer -v android debug
+        run: yes | buildozer -v android debug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
