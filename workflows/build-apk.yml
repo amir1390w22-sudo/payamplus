@@ -1,0 +1,24 @@
+name: Build PayamPlus APK
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "**/*.py"
+      - "buildozer.spec"
+      - ".github/workflows/build-apk.yml"
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    container:
+      image: kivy/buildozer:latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Build APK
+        run: buildozer -v android debug
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: PayamPlus-APK
+          path: bin/*.apk
+          if-no-files-found: error
