@@ -12,8 +12,12 @@ on:
 jobs:
   build:
     runs-on: ubuntu-22.04
+
     container:
       image: kivy/buildozer:latest
+
+    env:
+      BUILDOZER_ALLOW_ROOT: "1"
 
     steps:
       - name: Checkout
