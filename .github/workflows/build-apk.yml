@@ -12,13 +12,22 @@ on:
 jobs:
   build:
     runs-on: ubuntu-22.04
-
     container:
       image: kivy/buildozer:latest
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Install stable Android SDK tools
+        shell: bash
+        run: |
+          SDK="$HOME/.buildozer/android/platform/android-sdk"
+          yes | "$SDK/tools/bin/sdkmanager" --sdk_root="$SDK" --licenses
+          yes | "$SDK/tools/bin/sdkmanager" --sdk_root="$SDK" \
+            "platform-tools" \
+            "platforms;android-35" \
+            "build-tools;35.0.0"
 
       - name: Build APK
         run: printf 'y\n' | buildozer -v android debug
