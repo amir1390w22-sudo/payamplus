@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1769df">
+<title>پیام‌پلاس | PayamPlus</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Tahoma,Arial,sans-serif;
+ background:#f1f4f9;
+ color:#172033;
+}
+header{
+ background:#1769df;
+ color:white;
+ padding:20px 7%;
+ font-size:24px;
+ font-weight:bold;
+}
+main{
+ min-height:85vh;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ padding:20px;
+}
+.card{
+ background:white;
+ width:100%;
+ max-width:420px;
+ padding:30px;
+ border-radius:20px;
+ box-shadow:0 8px 35px #14213d15;
+}
+.logo{
+ width:65px;
+ height:65px;
+ background:#1769df;
+ color:white;
+ border-radius:20px;
+ display:grid;
+ place-items:center;
+ font-size:30px;
+ margin:auto;
+}
+h2{text-align:center;margin:18px 0}
+.subtitle{
+ text-align:center;
+ color:#8290a5;
+ font-size:14px;
+ margin-bottom:25px;
+}
+input{
+ width:100%;
+ padding:15px;
+ border:1px solid #dce3ee;
+ border-radius:11px;
+ margin:7px 0;
+ font-size:15px;
+ outline:none;
+}
+input:focus{border-color:#1769df}
+button{
+ width:100%;
+ padding:15px;
+ border:0;
+ border-radius:11px;
+ background:#1769df;
+ color:white;
+ font-size:16px;
+ cursor:pointer;
+ margin-top:12px;
+}
+button:hover{background:#1054b8}
+.switch{
+ text-align:center;
+ color:#1769df;
+ cursor:pointer;
+ margin-top:22px;
+ font-size:14px;
+}
+#message{
+ text-align:center;
+ margin-top:15px;
+ font-size:13px;
+ color:#d33;
+}
+footer{
+ text-align:center;
+ color:#8490a2;
+ padding:20px;
+ font-size:12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>پیام‌پلاس</header>
+
+<main>
+<section class="card">
+
+<div class="logo">پ</div>
+
+<h2 id="title">ورود به پیام‌پلاس</h2>
+
+<div class="subtitle">
+به پیام‌رسان پیام‌پلاس خوش آمدید
+</div>
+
+<input
+ id="name"
+ type="text"
+ placeholder="نام نمایشی"
+ style="display:none"
+>
+
+<input
+ id="code"
+ type="text"
+ placeholder="کد اختصاصی ورود"
+>
+
+<button id="submit">ورود</button>
+
+<div class="switch" id="switch">
+حساب نداری؟ ثبت‌نام کن
+</div>
+
+<div id="message"></div>
+
+</section>
+</main>
+
+<footer>
+PayamPlus © 2026
+</footer>
+
+<script>
+let registerMode=false;
+
+const nameInput=document.getElementById("name");
+const codeInput=document.getElementById("code");
+const title=document.getElementById("title");
+const submit=document.getElementById("submit");
+const switchBtn=document.getElementById("switch");
+const message=document.getElementById("message");
+
+switchBtn.onclick=function(){
+
+ registerMode=!registerMode;
+
+ nameInput.style.display=
+ registerMode?"block":"none";
+
+ title.textContent=
+ registerMode?
+ "ثبت‌نام در پیام‌پلاس":
+ "ورود به پیام‌پلاس";
+
+ submit.textContent=
+ registerMode?"ثبت‌نام":"ورود";
+
+ switchBtn.textContent=
+ registerMode?
+ "قبلاً حساب ساخته‌ای؟ وارد شو":
+ "حساب نداری؟ ثبت‌نام کن";
+
+ message.textContent="";
+};
+
+submit.onclick=function(){
+
+ const code=codeInput.value.trim();
+ const name=nameInput.value.trim();
+
+ if(registerMode && !name){
+  message.textContent="نام نمایشی را وارد کنید.";
+  return;
+ }
+
+ if(!code){
+  message.textContent="کد اختصاصی را وارد کنید.";
+  return;
+ }
+
+ message.textContent=
+ "اتصال به سیستم حساب کاربری در مرحله بعد فعال می‌شود.";
+};
+</script>
+
+</body>
+</html>
