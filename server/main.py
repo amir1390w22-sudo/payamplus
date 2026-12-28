@@ -1,5 +1,6 @@
 
 from fastapi import FastAPI, HTTPException, Depends, Query
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from pydantic import BaseModel, Field
 import sqlite3
@@ -46,6 +47,16 @@ app = FastAPI(
     title="PayamPlus",
     description="Private Messages, Groups and Channels",
     version="2.6.0"
+)
+
+# Allow the web client hosted on Render to communicate with this API.
+# For production, replace ["*"] with the exact web-site origin once confirmed.
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 security = HTTPBearer()
