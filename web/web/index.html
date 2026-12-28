@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>پیام‌پلاس</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial;background:#f1f4f9;color:#172033}
+header{background:#1769df;color:white;padding:18px 7%;font-size:23px;font-weight:bold}
+main{max-width:1000px;margin:55px auto;padding:20px}
+.card{background:white;border-radius:18px;padding:28px;max-width:420px;margin:auto;box-shadow:0 8px 30px #14213d12}
+h2{text-align:center}
+input,button{width:100%;padding:14px;margin-top:12px;border-radius:10px;font-size:15px}
+input{border:1px solid #d9e0eb}
+button{border:0;background:#1769df;color:white;cursor:pointer}
+button:hover{background:#1054b8}
+.switch{text-align:center;color:#1769df;cursor:pointer;margin-top:18px}
+#message{text-align:center;margin-top:15px;color:#d33}
+footer{text-align:center;color:#788398;margin-top:35px}
+</style>
+</head>
+<body>
+<header>پیام‌پلاس</header>
+<main>
+<section class="card">
+<h2 id="title">ورود به پیام‌پلاس</h2>
+<div id="fields">
+<input id="name" placeholder="نام نمایشی" style="display:none">
+<input id="code" placeholder="کد ورود اختصاصی">
+</div>
+<button id="submit">ورود</button>
+<div class="switch" id="switch">حساب نداری؟ ثبت‌نام کن</div>
+<div id="message"></div>
+</section>
+<footer>پیام‌رسان پیام‌پلاس</footer>
+</main>
+<script>
+let registerMode=false;
+const nameInput=document.getElementById("name");
+const codeInput=document.getElementById("code");
+const title=document.getElementById("title");
+const submit=document.getElementById("submit");
+const switchBtn=document.getElementById("switch");
+const message=document.getElementById("message");
+
+switchBtn.onclick=()=>{
+ registerMode=!registerMode;
+ nameInput.style.display=registerMode?"block":"none";
+ title.textContent=registerMode?"ثبت‌نام در پیام‌پلاس":"ورود به پیام‌پلاس";
+ submit.textContent=registerMode?"ثبت‌نام":"ورود";
+ switchBtn.textContent=registerMode?"قبلاً حساب ساخته‌ای؟ وارد شو":"حساب نداری؟ ثبت‌نام کن";
+ message.textContent="";
+};
+
+submit.onclick=()=>{
+ message.textContent="اتصال به سیستم حساب کاربری در مرحله بعد تکمیل می‌شود.";
+};
+</script>
+</body>
+</html>
